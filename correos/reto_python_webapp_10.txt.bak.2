@@ -1,0 +1,1111 @@
+[RPWA10] #01 - Bienvenido y... ¡comenzamos nuestra web app con Python!
+>>>
+
+Bueno, bueno, bueno... bienvenido a esta primera edición (si todo va bien, que lo va a ir, habrá más en el futuro) del Reto Python WebApp 10.
+
+Yo estoy encantadísimo de estar aquí, me apetecía mucho hacer esto. Espero que tú estés igual.
+
+Ya sabes cómo va a funcionar, cada día desde hoy hasta el día 17 te mandaré un correo con explicaciones y una tarea que te llevará un ratito, claro, para eso es un reto.
+
+Para hacer el seguimiento de este reto, como también sabes, usaremos un grupo privado de Telegram.
+
+En ese grupo podrás ir subiendo los resultados de cada tarea y hacer todas las preguntas que consideres necesarias.
+
+Yo te iré dando feedback y respondiendo a todo.
+
+Si no lo has hecho aún, localízame en Telegram (usuario @juan_sive) y salúdame por ahí para que pueda agregarte al grupo del reto.
+
+Todos los correos que te irán llegando, comenzarán su asunto, como puedes ver en este mismo, con  [RPWA10]. Así podrás localizarlos fácilmente e, incluso, podrás crear una regla para redirigirlos a una carpeta para tenerlos todos juntos y accesibles.
+
+Y bueno, como estoy deseando empezar ya, basta de presentaciones y vamos a trabajar... eso sí, como es la toma de contacto no vamos a empezar muy fuertes ;) 
+
+Antes de empezar con el contenido del primer día, déjame hacerte un breve resumen de lo que veremos cada día, así podrás ubicarte de manera más fácil, aunque de momento te suene un poco raro:
+
+- Día 1: Preparación del entorno, framework principal y primera miniweb
+- Día 2: Rutas (urls de nuestra app), HTML y plantillas
+- Día 3: Rutas con parámetros y primeras funcionalidades (con los datos en memoria)
+- Día 4: Peticiones HTTP y formularios, mensajes flash
+- Día 5: Persistencia de datos, SQLite y mapeador ORM
+- Día 6: Registro de usuarios y gestión segura de contraseñas
+- Día 7: Autenticación, protección de rutas y acceso a datos por usuario
+- Dia 8: IA integrada para funcionalidad inteligente
+- Día 9: Estilo visual con CSS
+- Día 10: Subida a Github y despliegue en servidor
+
+
+Ese será nuestro mapa a seguir, pero... ¿qué vamos a hacer?
+
+Vamos a desarrollar la clásica app, pero muy útil, de lista de tareas o to-do list. Ya sabes de qué va... añadir tareas, marcarlas como completadas y eliminarlas. Y con una funcionalidad inteligente adicional en la que usaremos IA para que añada las tareas por nosotros.
+
+Con esto quiero decir que mis ejemplos y explicaciones estarán orientados a que construyas esa app, pero puedes optar por construir cualquier otra de dificultad similar si prefieres realizar otra cosa, no hay problema con eso. Tú decides.
+
+
+# Día 1: Preparación del entorno, framework principal y primera miniweb
+
+Como ya sabes, yo soy más de acción, de práctica que de rollos teóricos, pero de vez en cuando hay que introducir algunos conceptos.
+
+Un servidor web es un software que recibe peticiones desde un navegador web y sirve páginas web, que están escritas en HTML, que da estructura y contenido, CSS, que da estilo visual, y JavaScript que, mediante código, aporta elementos dinámicos.
+
+Clásicamente, un servidor web almacenaba todas esas páginas, que estaban guardadas en disco y las enviaba directamente al navegador para que éste lo mostrara en la pantalla del usuario.
+
+Ese esquema sencillo ya no suele ser así, porque el servidor web, ahora hace muchas cosas más y crea esas páginas dinámicamente en función del usuario y su comportamiento en el sitio web. Es decir, las páginas ya no están guardadas y se generan en el momento.
+
+Pues ese proceso de generar las páginas web dinámicamente se hace con código, programando. Hay muchas alternativas para eso, como puede ser Java, PHP, JavaScript, o .Net, por ejemplo. Y, por supuesto, también Python.
+
+Es decir, que podemos crear los componentes del servidor que generan páginas web dinámicas con Python.
+
+De esta manera, puedes crear cualquier aplicación que se te ocurra usando páginas web como interface de usuario, con todas las ventajas que ello conlleva.
+
+Hay varias librerías o frameworks que permiten hacer esto de manera más o menos cómoda, pudiendo destacar Flask, Django o FastAPI.
+
+En este reto nos centraremos en Flask, que mantiene un buen compromiso entre potencia, flexibilidad y facilidad de uso, y que está pensando para el desarrollo rápido de aplicaciones web.
+
+Ahora que te he revelado nuestro framework principal, vamos con la primera tarea del reto.
+
+La tarea de hoy
+
+La tarea de hoy consiste en que prepares tu entorno, es decir, que crees tu entorno virtual e instales las librerías necesariasy crees tu primera miniweb (no te asustes, solo será mostrar un mensajito en una página web).
+
+Pero oye, no te voy a soltar la tarea y a abandonarte a tu suerte, aquí te van algunas indicaciones.
+
+a) Voy a suponer que tienes Python instalado en tu equipo, si no es así, es el primer paso que debes dar.
+
+b) Crea una carpeta para guardar todos los ficheros de tu proyecto.
+
+Por cierto, puedes usar el editor o IDE que prefieras para el reto. Algunas operaciones te las indicaré manualmente, pero puedes hacer uso de las herramientas de tu editor.
+
+Y hablando de herramientas, es interesante que desactives la IA y los agentes de tu entorno, para no sentirte tentado a que te generen código o te resuelvan los problemas. Lo importante aquí es que sepas lo que hace y lo que pasa en todo momento.
+
+Una vez que hayas terminado el reto y aprendido cómo se hacen las cosas, entonces sí, puedes empezar a usar asistentes de código, claro.
+
+c) Ahora toca crear un entorno virtual. 
+
+Por si no te habías preocupado hasta el momento de este asunto, te diré que los entornos virtuales permiten aislar, para un proyecto dado (o un conjunto de ellos), las librerías necesarias, así como la versión.
+
+Son muy útiles, además, para no instalar librerías a nivel global de sistema (y que luego tengas conflictos en otros proyectos).
+
+La manera estándar de crearlos (aunque hay muchas más) es mediante el módulo venv de Python.
+
+En un terminal (sí, usaremos bastante el terminal, así que si no estás acostumbrado, es un buen momento para hacerlo, pero si quieres usar las herramientas de tu editor para hacerlo, adelante) navega hasta la carpeta de tu proyecto y escribe el siguiente comando:
+
+python -m venv .venv
+
+(usa python3 si estás en Mac).
+
+Eso creará la carpeta llamada ".venv" que contendrá el entorno virtual y las dependencias que instales.
+
+Si usas un editor o IDE, el entorno se activará solo, pero si manejas el terminarl, deberás activarlo.
+
+Para eso usa el comando (en Mac o Linux):
+
+source .venv/bin/activate
+
+O, en Windows:
+
+.venv\bin\activate
+
+Verás que te encuentras en el entorno por alguna indicación visual con el nombre del mismo en el símbolo del sistema del terminal.
+
+Bien, ya podemos instalar dependencias.
+
+d) Instala las librerías necesarias.
+
+De momento solo vamos a necesitar Flask, así que basta con ejecutar el siguiente comando:
+
+pip install flask
+
+Comenzará la descarga y se instalará la librería en el entorno virtual (podrás verla si navegas por el contenido de la carpeta .venv).
+
+Ahora ya estamos en disposición de crear nuestra primera miniaplicación web con Flask.
+
+d) Crea la app.
+
+Aquí es donde, al fin, empezamos a escribir código.
+
+Créate un fichero de Python llamado app.py.
+
+Será el fichero principal de nuestro proyecto, en donde haremos el import de la librería Flask para poder usarla.
+
+from flask import Flask
+
+Debemos crear un objeto aplicación Flask dentro de ese fichero, al cual le daremos el nombre contenido en __name__ (que será '__main__').
+
+app = Flas(__name__)
+
+Antes de poder usar la variable el objeto "app" lo configuraremos con una clave secreta. Esta clave secreta nos servirá para firmar criptográficamente algunos datos para que el servidor pueda comprobar que no han sido manipulados (como las sesiones, concepto que veremos más adelante).
+
+De momento pondremos una de desarrollo, pero cuando pongamos la app en producción tendremos que cambiarla por seguridad.
+
+Ahora puedes poner cualquier cosa como:
+
+app.secret_key = 'clave secreta aqui'
+
+Vale, ahora viene lo interesante.
+
+Vamos a crear nuestra primera funcionalidad, que será, simplemente mostrar un saludo en el navegador. Para hacerlo un poco más chulo, en vez de mostrar un saludo estático, crearemos una lista con distintos saludos y elegiremos al azar uno de esos saludos.
+
+Puedes usar la función choice del módulo random para elegir un saludo al azar de esa lista.
+
+Bien, para esta funcionalidad, crea una función normal y llámale "saludar" por ejemplo. Añade el código que quieras para seleccionar se saludo al azar y, finalmente, devuelve, con un resturn, una cadena de texto que contenga el saludo encerrado entre los símbolos <h1> y </h1>.
+
+Estos símbolos son etiquetas HTML que indican que su contenido es un encabezado, no te procupes mucho de eso por ahora.
+
+Por ejemplo, esa función podría devolver algo como '<h1>¡Buenos días, Carmen!</h1>'.
+
+Bien, ya tenemos nuestra funcionalidad de saludar creada.
+
+Lo que vamos a hacer ahora es muy importante.
+
+Vamos a indicarle a Flask que cada vez que alguen haga una petición a la página raiz (la página principal) de nuestro servidor, se ejecute esa funcionalidad de saludar.
+
+Esto se hace de manera extremadamente fácil en Flask gracias al uso de decoradores.
+
+Solo debes anteponer a la definición de tu función saludar el siguiente decorador:
+
+@app.route('/')
+
+En ese decorado, 'app' hace referencia a nuestra variable app y por medio del parámetro de 'route' indicamos que la ruta principal de la web, que es /, debe ejecutar nuestra función.
+
+Es decir, te quedará algo como:
+
+@app.route('/')
+def saludar():
+    # aquí tu código 
+
+¿Lo tienes? ¡Genial!
+
+Solo nos queda un paso más. Vamos a añadir el código para poder ejecutar esto, al final de tu fichero app.py:
+
+if __name__ == '__main__':
+    app.run(debug=True)
+    
+Esto hace tres cosas principales.
+
+La primera es lanzar un servidor web de prueba en nuestra máquina. Es un servidor pequeño para desarrollo, no sirve para poner en producción una app web real, pero sí para todo el desarrollo que necesites hacer.
+
+La segunda es activa el modo debug, que nos dará información adicional si algo falla. Este modo debe desactivarse cuando la aplicación esté en producción.
+
+La tercera es cargar nuestra aplicación en ese servidor web de desarrollo.
+
+
+De esta manera, podremos hacer peticiones a nuestra aplicación a través de la IP local de nuestra máquina.
+
+Si ejecutas el fichero app.py (con el editor, IDE o en la línea de comandos), podrás ver una salida por pantalla (en la terminal) similar a esta:
+
+$ python app.py
+ * Serving Flask app 'app'
+ * Debug mode: on
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+ * Restarting with stat
+ * Debugger is active!
+ * Debugger PIN: 669-183-882
+ 
+Ahí puedes ver la dirección IP que puedes usar directamente en tu navegador y otras cosas, como el pi de debug (pin que debes introducir para poder acceder a funcionalidades de debug) y el mensaje de que pulses Ctrl + C para detener el servidor.
+
+Bien, y ahora, la hora de la verdad, haz click en el enlace y, si todo va bien, comprobarás el funcionamiento de tu primera pequeña app, es decir, verás tu saludo por pantalla.
+
+Si le das a refrescar o actualizar en el navegador, como el saludo está elegido al azar, verás que cambia de vez en cuando (recuerda que la web es dinámica, se genera en el momento, por eso puede ambiar).
+
+Date cuenta de que, esto funciona porque estás haciendo uan petición a la ruta raíz (es decir, no estás poniendo nada como http://127.0.0.1:5000/otra_ruta/), y es precisamente la ruta raíz la que está asociada con nuestra función de saludar.
+
+Bueno, si te ha funcionado, ¡enhorabuena!
+
+Y si no, pues te toca pelearte un poco hasta conseguirlo.
+
+Recuerda que puedes preguntar cualquier duda en el canal de Telegram, úsalo, que estaré encantado de responderte.
+
+Cuando termines tu tarea, sube un pantallazo de tu navegador con el saludo al grupo.
+
+Y esto es todo por hoy, que para ser el primer día está muy bien.
+
+Mañana nos pondremos más serios ;)
+
+PD. Por cierto, no solo puedes usar la documentación oficial de Flask, sino que te lo recomiendo: https://flask.palletsprojects.com/en/stable/quickstart/
+
+PD2. No te pares aquí. Si ya te ha picado el gusanillo, que espero que sí, puedes seguir investigando y probando cosillas por tu cuenta.
+
+
+
+
+
+
+[RPWA10] #02 - HTML y plantillas web
+
+Bueno, ya tienes el entorno y un esqueleto (que como ves, es muy básico) para poder empezar a añadir funcionalidades a nuestra aplicación de lista de tareas.
+
+Pero antes de hacer eso, sigamos completado un concepto que ya hemos empezado a ver y veamos otro nuevo.
+
+Vamos primero con el nuevo. HTML.
+
+Como ya te he dicho, las páginas web están construidas con HTML (además de CSS y JavaScript).
+
+Así que, para hacer una web app funcional, necesitamos conocer un poco de HTML. No vamos a profundizar mucho, no se trata de hacer una tesis sobre esto, sino de aprender lo mínimo necesario para poder realizar las páginas de nuestra aplicación.
+
+¿Recuerdas que ayer devolvíamos un saludo entre las etiquetas <h1> y </h1>? Ya te adelanté que eso es HTML. Pero hay más, muchas más.
+
+Veamos las principales.
+
+Una página web tiene una estructura básica muy clara. Todas las web que construyas deben seguir esta estructura. Es esta:
+
+<html>
+  <head>
+    <title>Título de la página</title>
+  </head>
+  <body>
+  </body>
+</html>
+
+No hay demasiado que explicar. Dentro de las etiquetas <html> y </html> (por cierto, como ya intuyes </html> cierra a <html>), hay dos secciones: head y body (con sus etiqueta de apertura y cierre).
+
+Dentro de head, entre otras cosas que ya iremos viendo, debemos poner el título de la página, que aprecerá en la pestaña del navegador.
+
+Cualquier otro contenido que quieras añadir deberá ir entre las etiquetas de body.
+
+Por ejemplo, si añades "<h1>¡Hola!</h1>" (por cierto, la etiqueta h1 representa un encabezado), se mostrará ese saludo en la página (de manera similar a lo qeu ya vismo en nuestra app).
+
+Haz la prueba. Crea un fichero con extensión .html, añade ese contenido y prueba abrirlo con el navegador para ver el resultado.
+
+¿Fácil, no?
+
+Ahora prueba a juguetear con otras etiquetas HTML como son estas (recuerda que cada etiqueta tiene su correspondiente etiqueta de cierre):
+* <h1> a <h6> para encabezados
+* <p>, para añadir un párrafo
+* <strong> para indicar negrita
+* <em> para indicar cursiva
+* <hr>, línea horizantal (esta no lleva etiqueta de cierre)
+* <ul> o <ol> para listas no ordenadas u ordenads respectivamente, donde cada elemento se indica con <li>.
+
+Además, hay algunas etiquetas que llevan atributos para indicar más información, por ejemplo la importante etiqueta <a> para representar un enlace. El texto del enlace se indica entre las etiquetas, pero la url a la que apunta el enlace se pondrá dentro del atributo href, algo así: <a href="https://www.codigopiton.com/">Código Pitón</a>.
+
+O la etiqueta <img> (que tampoco lleva cierre) y cuyo atributo src indica el fichero con una imagen a mostrar.
+
+Te dejo aquí un ejemplo combinando algunas cosas, para que te ubiques:
+
+<html>
+   <head>
+     <title>Mi primera página web</title>
+   </head>
+   <body>
+     <h1>Este es un encabezado H1</h1>
+     <p>Aquí va un primera <strong>párrafo</strong>.</p>
+     <h2>Ahora pongo un <em>encabezado H2 en cursiva</em></h2>
+     <p>Y algún párrafo más...</p>
+     <p>Para que no quede muy vacío...</p>
+     <p>Y bueno, me voy despidiendo con un <a href="#">enlace que no lleva a ningín sitio</a></p>
+   </body>
+</html>
+
+Déjame hablarte de otras etiquetas importantes y que seguro que necesitaremos. Sirven para dar estructura semántica a los elementos de la web. Es decir, no aportan contenido ni formato ni nada, pero le dice al navegador qué es cada elemento.
+
+El más importante y más usado es <div> que permite agrupar varios elementos para tratarlos como un todo. Por ejemplo:
+
+<div>
+   <h1>Este es un encabezado H1</h1>
+   <p>Aquí va un primera <strong>párrafo</strong>.</p>
+</div>
+
+Acostúmbrate a usarlo desde el principio porque nos evitará trabajo en el futuro.
+
+Otras etiquetas semánticas importantes son:
+* <nav> para indicar una sección de navegación (como un menú).
+* <header> (con confundir con <head>) para indicar la cabecera del sitio web.
+* <footer> para indicar el pie de página
+* <section> para indicar una sección principal
+
+De estas, usaremos algunas.
+
+Hay muchas más, alguna más veremos según avancemos. De momento, haz tus pruebas para poder seguir avanzando. 
+
+¿Lo tienes? ¡Seguimos!
+
+Ahora que ya sabes crear páginas con HTML sencillo, te diré que en nuestra web, que es dinámica, no usaremos HTML tal cual, sino un sistema de plantillas (Jinja https://flask.palletsprojects.com/en/stable/tutorial/templates/) que combina HTML con código con el que podremos mostrar informacion almacenada en variables Python y definir una estructura común para todas las páginas de nuestra aplicación.
+
+Esto es importante para evitar la repetición de código.
+
+Por ejemplo, piensa que, normalmente, todas las páginas de un mismo sitio web tienen la misma estructura, con su cabecera, sus menús, su pie de página, etc. No tiene sentido repetir todo eso una y otra vez para cada página (y mucho menos sentido tiene copiar y  pegar), por eso se usa un sistema de plantillas (o templates) en donde, combinando varios fragmentos creamos las páginas finales. 
+
+Además, ¿recuerdas que las funciones de Python asociadas a las rutas de Flask deben devolver una cadena de texto con HTML?
+
+Sería muy incómodo devolver todo el contenido de un fichero HTML, porque es muy grande. Flask nos tiene bien cubiertos en este aspecto.
+
+Así que centrémonos, de momento en dos cosas: cómo crear páginas HTML con plantillas y como devolverlas desde las funciones de Flask.
+
+En la versión más sencilla, definiremos una plantilla base llamada base.html que reune todos los elementos comunes a cualquier pagina de nuestro sitio. Además, será el único fichero que tendrá la estructura general completa de página HTML.
+
+Así, lo único que debes hacer es escribir el esqueleto de cualquier página con html y el contenido común, dejando algunos huecos que serán rellenados más tarde. Estos huecos pueden ser el título de la página y el contenido principal, por ejemplo. El contenido común puede ser una cabecera con el nombre del sitio.
+
+Por cierto, puedes guardar las plantillas HTML en una carpeta llamata "templates" dentro de tu proyecto.
+
+Pero veamos un ejemplo sencillo. Voy a definir una plantilla base en los términos de arriba. Para indicar los agujeros que serán rellenados más tarde usaré la sintaxis {% block nombre_bloque %}{% endblock %}. Esa sintaxis no es propia de HTML, sino del sistema de plantillas Jinja.
+
+Definiré dos bloques distintos, uno para el título y otro para el contenido, así el fichero base.html quedará como sigue:
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block titulo %}{% endblock %}</title>
+</head>
+<body>
+    <h1>Mi página web</h1>
+    <main>
+        {% block contenido %}{% endblock %}
+    </main>
+</body>
+</html>
+
+Fíjate en varias cosas aquí:
+1) He definido dos agujeros "titulo" y "contenido" que aceptarán cualquier cotenido en el futuro.
+2) Antes de la etiqueta html he incluido <!DOCTYPE html> que sirve para decirle al navegador que el documento recibido es un HTML.
+3) He añadido un atributo lang="es" para decirle al navegador que el contenido de la página está escrito en español.
+4) Dentro de la sección head he añadido <meta charset="UTF-8"> para indicarle al navegador que el texto está codificado en UTF-8, así se aceptarán vocales con tildes y emojis, por ejemplo.
+5) Todos los elementos de arriba serán comunes a todas las páginas que cree, porque son la base de todas ellas, así que no tendré que repetirlos nunca más.
+
+Vale, genial, ya tengo la plantilla. Vamos ahora a crear una página con contenido. Solo tenemos que preocuparnos de 2 cosas:
+1) Crear una nueva plantilla indicando que vamos a usar o a heredar de la plantilla base. Eso lo podemos hacer con una primera línea que diga {% extends "base.html" %}
+2) Indicar el contenido para cada agujero creado. Para eso basta con volver a indicar {% block nombre_bloque %}{% endblock %}, con la diferencia de que esta vez vamos a indicar el contenido entre las etiquetas. 
+
+Con esto el sistema de plantillas generará una HTML final sustituyendo en base.html los agujeros con el contenido definido en la segunda plantilla.
+
+Por ejemplo, creamos un fichero principal.html con el siguiente contenido:
+
+{% extends "base.html" %}
+
+{% block titulo %}Título principal{% endblock %}
+
+{% block contenido %}
+    <p>Este es el contenido de la página principal</p>
+{% endblock %}   
+
+Cuando le pidamos a Flask esa página principal.html, Jinja, se encargará de juntarlo todo por nosotros y devolvernos lo siguiente:
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Título principal</title>
+</head>
+<body>
+    <h1>Mi página web</h1>
+    <main>
+        <p>Este es el contenido de la página principal</p>
+    </main>
+</body>
+</html>
+
+Y eso es maravilloso. Ahora puedes crear todas las páginas que quieras mucho más rápido con solo extender tu plantilla base.html.
+
+Pero... ¿cómo usamos esto en Flask ahora?
+
+Es sencillo, en tu función de app.py, en lugar de devolver directamente un texto formateado por ti, puedes devolver el resultado de la página generada por Jinja.
+
+Para eso usaremos la función render_template que está dentro del módulo flask (cárgala con from flask import render_teplate). Después, en tu función simplemente haz un return de esta manera:
+
+@app.route('/')
+def principal():
+    return render_template('principal.html')
+    
+Y se hace la magia. Recuerda que Flask buscará esa página "principal.html" dentro de la carpeta "templates".
+
+Pero ahora te estarás preguntando... "¿Y cómo le doy datos a mis templates desde Python?".
+
+Claro, antes devolviamos un string con el contenido, ahora no parece tan sencillo. Nuevamente, Flask nos facilita mucho las cosas.
+
+Podemos pasar cualquier información a la plantilla añadiendo parámetros con nombre a la función render_template. Por ejemplo, imagina que quiero incluir en la página un número y un nombre que calculo previamente con codigo Python, puedo hacer algo como:
+
+@app.route('/')
+def datos():
+    valor = 47
+    nombre = 'Juan'
+    return render_template('datos.html', edad=valor, nombre=nombre)
+    
+    
+¿Qué hace esto? Esto pone disponibles dos variables dentro del template, llamadas como los parámetros que has puesto (edad y nombre) con los valores que has indicado (12 y Juan).
+
+Ahora, aquí está la calve, dentro del template puedes hacer referencia a esos valores con la sintaxis {{ variable }}. Jinja se encarga de sustituir la variable por el valor que contenga y ya tienes tu página dinámica.
+
+Para ese ejemplo, en donde pido que se "renderice" la página datos.html, el contenido de dicho fichero puede ser:
+
+{% extends "base.html" %}
+
+{% block titulo %}Nombre y edad{% endblock %}
+
+{% block contenido %}
+    <p>{{ nombre }} tiene <strong>{{ edad }} años</strong>.</p>
+{% endblock %} 
+
+Facilísimo y efectivo. Pruébalo, claro.
+
+Ya estamos llegando al final antes de ponerte la tarea para hoy. Todavía nos queda profundizar en otro concepto: el de las rutas. 
+
+Hasta ahora hemos usaro @app.route('/') para todo.
+
+Pero claro, en nuestra web tendremos diferentes rutas, que representan diferentes URLs para mostrar distintas páginas. 
+
+Cada ruta suele ejecutar una función de Python (aquella función que decora).
+
+Y puedes crear todas las que quieras y necesites.
+
+De momento ya tenemos una, que es la ruta raíz, pero vamos a añadir otra diferente. Basta con que indiques en el decorador la ruta que te apetezca. Por ejemplo, pudes tener una función que se ejecuta con la ruta raíz "/" y otra que se ejecuta con la ruta "/datos/". 
+
+Así, cuando visites la url https://127.0.0.1:5000/ obtendrás un página y cuando visites https://127.0.0.1:5000/datos/ obtendrás otra.
+
+Algo así:
+
+@app.route('/')
+def principal():
+    return render_template('principal.html')
+
+@app.route('/datos/')
+def datos():
+    valor = 47
+    nombre = 'Juan'
+    return render_template('datos.html', edad=valor, nombre=nombre)
+
+Fíjate en que puedes poner el nombre que quieras a las funciones, también, y puede coincidir o no con el de las rutas.
+
+¡Esto va tomando forma!
+
+Por cierto, si has estado haciendo pruebas comprobarás que, cuando lanzas el servidor y la app con "python app.py", el servidor recarga cualquier cambio que vayas haciendo en tus ficheros automáticamente, así que no hay necesidad de parar el servidor y volver a lanzarlo. A no ser, claro está, que en tus ficheros haya errores. En ese caso, el servidor se detendrá.
+
+La tarea
+
+La tarea de hoy será la siguiente:
+
+a) Deberás crear tu template base.html que contenga una seccion <header> (al principio de la página, justo después de la etiqueta <body>) con dos enlaces, uno a la página raíz y otra a otra página que se llegará a través de http://127.0.0.1:5000/about/.
+
+Define dos agujeros para el título y el contenido principal en el template.
+
+b) Crea otro template para la página principal que muestre el saludo generado aleatoriamente (necesitarás pasar la cadena con el saludo como variable al template).
+
+c) Añade otra función Flask con la ruta "/about/" para mostrar una segunda página web y crea el template about.html para ello con la información del desarrollador de la web, es decir, tú mismo :).
+
+Cuando termines sube al grupo de Telegram pantallazos del navegador mostrando esas dos páginas. O si quieres, un vídeo en el que se vea como navegas por ella con los enlaces creados en el template base.html (y que deberían mostrarse en ambas páginas). 
+
+
+Y esto es todo por hoy, que ya es bastante.
+
+PD. Recuerda investigar, proar y ser curioso con todo. Añade todo lo que te vaya apeteciendo a tu proyecto.
+
+
+PD2. Fíjate que algunos elementos de HTML, como los encabezados, dan un cierto formato al contenido. No preocupes mucho de eso ahora, porque del formato visual nos encargaremos otro día. Es decir, que no te importe que tu web esté fea de momento, ya lo arreglaremos, lo que nos importa ahora es que todo funcione como debe.
+
+
+
+
+
+
+[RPWA10] #03 - Rutas con parámetros y primeras funcionalidades
+
+Hoy vamos a empezar a crear las primeras funcionalidades de nuestra aplicación de listas de tareas.
+
+En concreto, nos centraremos en las de marcar tarea como completada y eliminar tarea. Ya nos encargaremos más adelante de aladir tareas.
+
+Y como todavía no vamos a meternos con las bases de datos, trabajaremos con datos en memoria.
+
+De hecho, crearemos unas cuantas tareas de manera manual que mantendremos en una lista para poder trabajar con ellas (es decir, marcarlas como completadas y eliminarlas).
+
+Así que vamos a ver estas cosas hoy:
+
+1) Cómo añadir parámetros en las rutas de nuestra aplicación (interesante para indicar la tarea que queremos marcar o eliminar)
+
+2) Cómo redirigir hacia otras rutas
+
+3) Cómo trabajar con listas en los templates (tendremos que mostrar los nombres de las tareas que están en una lista de Python)
+
+4) Cómo trabajar con condicionales en los templates (nos interesará mostrar de una manera u otra un tarea en función de su estado)
+
+Parecen muchas cosas, pero no te asustes, que son relativamente sencillas y pequeñas. Las abordaremos por separado y, después te tocará juntarlas a ti en la tarea de hoy.
+
+# Parámetros en las rutas
+
+Flask tiene una manera muy cómoda de indicar parámetros en las rutas. Esta característica hace que las rutas puedan identificar un objeto o aportar información extra. Para entender esto lo mejor es ver ejemplos.
+
+Hasta ahora teníamos dos rutas que eran "/" y "/about/". Esas rutas son fijas, no son variables.
+
+Pero imagina que tengo varios objetos en memoria númerados del 1 al N, y yo quiero poder hacer referencia a uno de esos números para mostrar el objeto en una página.
+
+Estaría muy bien poder tener rutas del estilo "/mostrar/2/" para mostrar el objeto numerado como 2. o "/ver-detalles/4/". ¿Se entiende la idea?
+
+La forma que nos proporciona Flask para indicar rutas de este estilo pasa por indicar una variable en la ruta, acompañada de su tipo y encerrada entre < y >, por ejemplo:
+
+@app.route('/mostrar/<int:id>/')
+
+Eso quiere decir que cualquier ruta que tenga ese formato, ejecutará la función asociada, ya sea "/mostrar/10" o "/mostrar/128".
+
+Ahora bien, ¿cómo accedemos al valor de id (que así hemos llamado a la variable en la ruta) en este caso?
+
+Muy sencillo, basta con definir un parámetro del mismo nombre en la función. Recibiremos el valor de la ruta en dicho parámetro de la función. Por ejemplo, si quiero recibir dos parámetros nombre y edad para mostrar un saludo en una template, puedo hacer algo como:
+
+@app.route('/saludar/<string:nombre>/<int:edad>/')
+def saludar(nombre, edad):
+    return render_template('saludar.html', nombre=nombre, edad=edad)
+
+Muy cómodo.
+
+# Redirección de rutas
+
+A veces nos sucederá que definiremos una ruta que haga una operación y, acto seguido, en lugar de renderizar un template querremos ejecutar la función asociada a otra ruta. 
+
+Y no solo eso, también querremos que en la barra de direcciones del navegador no aparezca la ruta original, sino esa otra ruta a la que queremos redirigir.
+
+Es más, ni siquiera habrá un template asociado a la primera operación.
+
+Algo así como
+Ruta 1 (operacion 1) -> Ruta 2 (operación 2) -> Template 2
+
+El típico ejemplo sería eliminar un elemento de un listado. Puedes tener una ruta similar a "/eliminar/12/" (ya aplico aquí lo visto en la sección anterior) que se encargará de borrar el elemento 12.
+
+Depsués de eso, no usas render_template, lo que quieres es volver a mostrar el listado, es decir, invocar a la ruta "/listar/" que se encarga de cargar la lista y renderizar el template que muestra dicha lista.
+
+E, importante, en la barra de direcciones del navegador no veremos "/eliminar/12/", veremos "/listar/".
+
+Pues para conseguir esto, en el return de la función asociada a la ruta de eliminar, en lugar de usar render_template, usaremos la función redirect en donde especificaremos la ruta a la que redirigir. Algo como: 
+
+return redirect('/')
+
+Eso sí, acuérdate de hacer el import correspondiente:
+
+from flask import redirect
+
+Por cierto, esto evita un problema habitual que es el de reenvío de formularios POST si recargas la página, cosa que, además de molestar al usuario puede derivar en errores. Al haber hecho redirect, ya no sucederá esto.
+
+# Manejando listas en las templates
+
+Hasta ahora hemos visto como mostrar el valor de variables en los templates de Jinja gracias al uso de {{ y }}.
+
+Pero, ¿qué pasa si lo que queremos mostrar es el contenido de una lista?
+
+Jinja nos permite realizar bucles para iterar por sus diferentes elementos y así poder mostrarlos en la página.
+
+La sintaxis es muy similar a la del propio Python, con lo que será muy natural usarlo.
+
+Imagina que tenemos una función de Flask (por cierto, estas funciones se llaman funciones de vista o, para abreviar, vistas) que renderiza un template listar.html y le proporciona una lista de números, así:
+
+@app.route('/listas/')
+def listas():
+    return render_template('listas.html', lista=[10, 20, 30, 40])
+    
+Ahora queremos mostrar en nuestro template un listado con puntitos en donde cada elemento sale en su propia línea (puedes usar la etiqueta <ul> para definir la lista y <li> para cada elemento).
+
+En dicho template, podemos recorrer los elementos de la lista haciendo {% for elemento in lista %}, en donde lista es el nombre del parámetro indicado en el render_template de la función de vista.
+
+Dento de ese bucle podemos usar la variable elemento para mostrarlo en la página.
+
+Importante. Al finalizar el bucle debemos indicar {% endfor %}. En los templates no aplica la norma de indentación de Python, por eso es necesario indicar dónde terminan. El fragmento de código del template podía ser algo como:
+
+<ul>
+    {% for elemento in lista %}
+        <li>{{ elemento }}</li>
+    {% endfor %}
+</ul>
+
+Más fácil imposible.
+
+Además, dentro de un bucle en una template puedes acceder a las variables especiales "loop.index" o "loop.index0" que te devuelven el índice del elemento en la iteración actual empezando en 1 o en 0, repsectivamente. 
+
+Otra cosa, puedes mostrar la longitud de una lista usando lo que Jinja llama filtros (que es algo así como funciones aplicadas a un valor o variable). Solo haz esto aplicando el filtro "lenght":
+
+<p>Longitud de la lista: {{ lista | lenght }}.</p>
+
+Por cierto, dentro de un template puedes acceder directamente a campos con nombre, si tu variable es un objeto o a elementos de una lista o tupla por su índice, o por su clave si es un diccionario. 
+
+Solo debes hacer esto:
+ - Para objetos: {{ objeto.atributo }}
+ - Para listas: {{ lista[2] }} o  {{ lista.2 }}
+ - Para diccionarios: {{ diccionario[10] }} o {{ diccionario.10 }}
+
+# Cómo usar condicionales en los templates
+
+A menudo necesitaremos mostrar una cosa u otra en una página en función del valor de una variable.
+
+Como ya estás imaginando, podemos usar condicionales en las plantillas. Por ejemplo, volviendo al caso de mostrar el nombre y la edad en una página, imagina que quieres indicar si la persona es mayor de edad.
+
+Usa {% if condicion %}, {% else %} (opcional) y {% endif %} parar crear tus ramas condicionales, por ejemplo:
+
+<p>
+    {% if edad >= 18 %}
+       Eres mayor de edad
+    {% else %}
+       Eres menor de edad
+    {% endif %}
+</p>
+
+Tan sencillo como eso.
+
+La tarea de hoy
+
+Tú tarea de hoy consiste en crear las funciones de vista "listar", "completar" y "eliminar".
+
+"listar" (puedes ponerla en la ruta "/") mostrará la lista de tareas. Las tareas a mostrar estarán creadas en app.py de manera manual por ti como una lista global. Tú decides cómo representarás las tareas, teniendo en cuenta que debes guardar al menos dos campos para cada tarea: su nombre y si está completada o no.
+
+Ten en cuenta que esta manera de tener los datos en memoria de manera global implica que todos los usuarios van a ver la misma lista y todos pueden operar sobre ella. Pero no es problema, ya lo arreglaremos más adelante.
+
+Cuando muestres una tarea en un template, tienes que indicar de alguna manera si está completada o no. Mi sugerencia es que, por ahora, una tarea completada la marques como tachada. Puedes usar el tag <s> para eso.
+
+Haz que el nombre de la tarea tambié sea un enlace, de forma que, al hacer click sobre la tarea, se marque como completada (tendrás que actualizar ese campo en la tarea concreta y después volver a llamar a listar). Si vuelves a hacer click sobre una tarea ya completada, la marcas como descompletada o pendiente. Es decir, puedes cambiar de un estado a otro cuando quieras.
+
+Además, junto a cada tarea habrá otro enlace para eliminarla de la lista. Necesitarás, por tanto, otra ruta y vista para hacer esto.
+
+Cuando termines la tarea, sube algún pantallazo de la web, el código de tu función de vista de completar tarea y el del bucle del template que muestra las tareas.
+
+PD. Es muy importante que no te quedes atascado. Si tienes dudas, o algo no te queda claro, o encuentras un error que no eres capaz de responder, pregunta en el grupo. Recuerda que la única pregunta tonta es la que no se hace.
+
+
+
+
+[RPWA10] #04 Formularios y notificaciones al usuario
+
+Ayer vimos una manera de pasar determinada información a las rutas a través del uso de parámetros en las mismas, pero existen otras maneras de pasar información desde una página web hacia el servidor.
+
+Hoy vamos a trabajar en esto para poder crear la funcionalidad de añadir nueva tarea a nuestra lista (hasta el momento la lista estaba creada de manera manual).
+
+Y aunque ese será el tema central, veremos también otras cosillas:
+
+1) Peticiones HTTP
+
+2) Formularios web
+
+3) La función url_for.
+
+4) Notificaciones y mensajes flash
+
+¡Vamos!
+
+# Peticiones HTTP
+
+Espero que una cosa tengas clara: todo lo que ves en el navegador de tu ordenador o móvil se está ejecutando dentro de tu ordenador o móvil. Es decir, se ha decargado del servidor web y esta en tu equipo.
+
+Al hacer click en un enlace o botón en la web (o al hacer otro tipo de operaciones) se lanzan peticiones al servidor web (a través del rotocolo HTTP [HyperText Transfer Protocol]).
+
+Pues bien, hay varios tipos de peticiones, pero hay dos principales y fundamentales que vamos a usar:
+
+1) Peticiones GET: sirven para solicitar datos al servidor, así que suelen ser de solo lectura. Además, permiten enviar parámetros al servidor añadidos a la URL.
+
+Es algo parecido a lo que hemos hecho al incluir parámetros en las rutas de Flask. Lo habrás visto miles de veces al usar el navegador. Estos parámetros tienen la forma "clave=valor", van detrás de la URL, depsués dle símbolo ? y puedes aportar varios separados por &.
+
+Por ejemplo, cuando haces una búsqueda en Google, entre otros parámetros podrás ver uno que se llama "q" con el texto de la búsqueda, algo como: https://www.google.com/search?q=picasso
+
+2) Peticiones POST: estas peticiones permiten enviar datos al servidor con el fin de crear o procesar algo (sí, GET tambiñen envía datos, pero la idea es solo leer y enviar información). En una petición de este tipo se va a generar algún cambio en el servidor.
+
+Eso sí, esta vez, esos datos, que también van como parámetros hacia el servidor, no van pegados a la URL. Van en otra parte de la petición al servidor que no es tan visible directamente y que se llama "cuperpo" de la petición.
+
+
+Eso son dos los dos tipos principales. Recuerda que, como norma general, las peticiones que solo leen suelen ser GET y las que van a modificar algo suelen ser POST.
+
+Cualquier enlace en una página genera una petición GET (de forma que puedes añadirle parámetros si quieres).
+
+Teniendo esto en cuenta, ya hay algo que hemos hecho mal ayer, y es crear enlaces para modificar una tarea o eliminarla, ya que así, hemos creado peticiones GET para peticiones que deben ser POST.
+
+La manera clásica de crear peticiones POST en una web es mediante el uso de formularios, lo que nos lleva al siguiente punto.
+
+
+# Formularios WEB
+
+Has usado formularios web miles de veces. Son esas casillas en las que introduces información y después pulsas un botón (creo que ni hacía falta explicarlo).
+
+Pues ahora veremos cómo crearlos. Como todo en HTML se hace con etiquetas.
+
+La etiqueta principal para crear un formulario es <form>, junto con su correspondiente etiqueta de cierre.
+
+Esa etiqueta lleva dos atributos importantes que son "method" y "action". En "method" debes indicar el tipo de petición que se hará (GET o POST, porque un formulario también puede ser GET). En "action" indicas la URL del servidor al que se enviarán los datos del usuario para procesarlos, Por ejemplo:
+
+<form method="POST" action="/buscar/">
+...
+</form>
+
+Vale, ahora debemos poder añadir campos al formulario. Campos hay muchos, ya sabes: campos de texto, checkboxes, radio buttons (opciones excluyentes), etc.
+
+Además, cada campo puede llevar una etiqueta. 
+
+Centrémonos de momento en el principal tipo de campo, el de texto.
+
+Para crear uno basta con usar el tag <input> indicando "text" en su atributo "type". También debemos asignarle un nombre mediante el atributo "name". Mśa tarde, en la funciñon de vista, podremos acceder a este campo a través de ese nombre. El típico mensajito que sale como pista en el propio campo antes de que sea rellenado lo puedes indicar con el atributo "placeholder".
+
+Para añadir una etiqueta puedes usar el tag <label> indicando en su atributo "for" el nombre indicado en el input al que quieres asociarlo.
+
+Así, nuestro formulario podría quedar algo como:
+
+<form method="POST" action="/buscar/">
+  <label for="q">Texto a buscar</label>
+  <input name="q" type="text" placeholder="Introduce tus términos de búsqueda aquí">
+</form>
+
+Fijate que, en este caso, la etiqueta <input> no hay que cerrarla (no tiene contenido más allá de sus atributos).
+
+Si creas un pequeño fichero HTML con esto verás un formulario al abrirlo en el navegador. Al darle al boton, el navegador se encargará de generar una peticion POST a la url indicada en "action" añadiendo los valores de los campos (en este caso, el único campo) al cuerpo de la petición.
+
+Esto va tomando forma. Pero falta una cosa. El botón que sirve para enviar el formulario. Usa la etiqueta <button> indicando "submit" en el atributo "type" y lo tienes:
+
+<form method="POST" action="/buscar/">
+  <label for="q">Texto a buscar</label>
+  <input name="q" type="text" placeholder="Introduce tus términos de búsqueda aquí">
+  <button type="submit">Buscar</button>
+</form>
+
+Nota: a veces vamos a querer crear una petición POST en la que no habrá ningún campo en el formulario. Esto va a pasar, por ejemplo, al marcar una tarea como completada o al eliminarla (toda la información va como parte de la ruta). Ya no nos vale un enlace, necesitamos un formulario de tipo POST, porque estas funciones no son de solo lectura.
+
+Ahora que sabemos y podemos distinguir entre peticiones GET y POST, es muy importante definir qué tipo de peticiones acepta cada ruta de nuestra app. Esto se indica con el parámetro "methods" del decorador route en las funciones de vista.
+
+Por ejemplo, si tengo una función para eliminar una tarea y necesito que solo pueda ser ejecutada mediante una petición POST, puedo indicar esto en el decorado:
+
+@app.route('/eliminar/<int:id>', methods=['POST'])
+def eliminar(id):
+   ...
+   
+Así, Flask no ejecutará esa función con una petición GET normal (incrementando la seguridad).
+
+Algo que puede pasar es que una ruta pueda recibir peticiones GET y POST. es algo que se suele hacer. Si la petición es POST se realizará una cosa, mientras que si es GET, otra.
+
+Por ejemplo, imagina que tengo una ruta "proyectos" y en caso de que la petición sea POST se crea un nuevo proyecto, y si es GET, se listan los proyectos (algo similar a lo que queremos hacer con nuestras tareas).
+
+Pues defino algo así, en donde mediante un if puedo determinar qué petición me ha llegado:
+
+@app.route('/proyectos/', methods=['GET', 'POST'])
+def proyectos():
+    if request.method = 'POST':
+        ...
+    else:  # petición GET
+        ...
+
+
+# La función url_for
+
+Ya sabes que es mala práctica poner valores a pelo, o "hardcodear", como se suele decir.
+
+Es por eso que hacer cosas como redirect('/listar/') en una función de vista o <a href="/listar/">Listar</a> en un template no es buena idea.
+
+¿Por qué? Poruqe si ahora te aptece cambiar la ruta en el decorador @app.route de "/listar/" a otra cosa (como "/listado/" o "/"), las vistas y los templates dejarán de funcionar porque hacen referencia a rutas antiguas.
+
+Pues para eso viene a salvarnos la función url_for, que acepta como parámetro el nombre de la función de vista y te devuelve la ruta asociada. Si la ruta tiene parámetros, también puedes indicárselos a continuación del nombre de la función.
+
+Así, si tenemos una ruta '/listar/' asociada a la función listar_tareas, la llamada url_for('listar_tareas') te devolverá '/listar/'.
+
+Si tienes una ruta '/buscar/<int:id>/' asociada a la función "busqueda", la llamada a url_for('busqueda', id=10) te devolverá '/buscar/10'.
+
+Se usa mucoh en combinación redirect de esta manera: redirect(url_for('listar')).
+
+Y claro, también las puedes usar en los templates si la encierras entre {{ y }}.
+
+Por ejemplo:
+
+<a href="{{ url_for('listar_tareas') }}">Listar</a>
+
+o
+
+<form method="post" action="{{ url_for('eliminar', id=loop.index0 }}">
+...
+</form>
+
+# Notificaciones al usuario y mensajes flash
+
+Hay veces en las que necesitamos notificar o mostrar algún mensaje puntual al usuario.
+
+Me refiero a mensajes de confirmación o errores que en un momento dado tienen sentido pero que son efímeros.
+
+Por ejemplo, tal vez queramos notificar al usuario de que una tarea ha sido eliminada con éxito. O de que el login ha sido correcto.
+
+Flask nos permite hacer esto de manera muy sencilla a través de algo llamado "mensajes flash".
+
+Para mostrar un mensaje flash al usuario necesitamos dos pasos.
+
+El primero es crear el mensaje. Lo haremos en la función de vista, antes de hacer nuestro return con render_template o redirect, y usando la función flash que debemos importar (from flask import flash).
+
+Así, podrías crear un mensaje haciendo:
+
+flash(f'Tarea {id_tarea} eliminada correctamente.')
+
+El segundo paso es mostrar el mensaje en el template correspondiente.
+
+Para eso podemos hacer uso de la función get_flashed_messages() en el template que obtiene los mensajes que hayan sido creados en la vista (con la función flash vista anteriormente).
+
+Si existen mensajes se muestran, y si no, pues no hacemos nada, claro. El código que puedes usar para mostrar los mensajes (que pueden ser más de uno si llamas varias veces a la función flash) es, por ejemplo, este:
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <div>
+            {% for message in messages %}
+                {{ message }}
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+Por supuesto, podrás adaptarlo a lo que necesites.
+
+Por cierto, no confundas el with del template con el with de Python. En el templat,e ese with define un ámbito local en el que vives las variables definidas. En Python es más complejo que eso (se gestionan la liberación de recursos gracias al protocolo de gestión de contexto).
+
+# La tarea de hoy
+
+Bueno, pues ya estamos en disposición de lanzarnos con la tarea de hoy, que tendrá las siguientes partes:
+
+1) Convierte la peticiones para eliminar y cambiar el estado de una tarea en peticiones POST. Para eso, necesitrás definir dos formularios para cada tarea. Para simpificar, sustituye los enlaces en cada tarea por botones de formulario.
+
+2) Añade la funcionalidad de crear una nueva tarea. Necesitarás un formulario con un campo de texto y un botón para añadir tarea.s Puedes ubicarlo, por ejemplo, sobre la lista de tareas en la página principal de la web. La idea es poder añadir y gestionar tareas desde la misma página (debe ser fácil de usar para los usuarios).
+
+3) Usa url_for en app.py y en los templates donde consideres necesario para evitar hacer hardcode de las rutas.
+
+4) Añade un mensaje flash para mostrar al usuario cuando se elimina una tarea.
+
+Cuando lo tengas, sube pantallazos al Telegram (y que se vean los mensajes flash)
+
+
+PD. Con esto, las funcionalidades de la web están completas. Pero tenemos un problema, y es que no hay usuarios. Ahora, cualquier persona que acceda a la web verá las mismas tareas. Además, al estar en memoria, se perderán los cambios si reiniciamos el servidor.
+
+Desde mañana nos preocuparemos de crear los usuarios para que cada uno tenga su propia lista y crearemos la base de datos.
+
+Pero de momento, a darle caña a lo de hoy.
+
+
+
+[RPWA10] #05
+
+Hoy vamos a subir un nivel de seriedad en nuestra aplicación web incorporando persistencia, es decir, bases de datos.
+
+Usaremos en este caso la base de datos más usada del mundo: SQLite.
+
+Existen otros motivos además, y es que viene incorporada con Python y no necesitamos instalar ni configurar nada para usarla.
+
+Puede que no sea lo más adecuado para una aplicación con 20.000 usuarios, pero no es el caso, así que vamos adelante.
+
+Entonces, nos centraremos en tres cosas:
+
+1) Micro-introducción a las bases de datos relacionales
+2) ORM (mapeador objeto-relacional) que nos ayudará a interactuar con la base de datos y a simplificar el desarrollo
+3) Cómo usar SQLite (nuestra base de datos) en Python (y Flask, por tanto) con SQLAlchemy (el ORM que usaremos).
+
+¡Vamos!
+
+# Micro-introducción a las bases de datos
+
+Quiero que esto sea muy rápido. El mundo de las bases de datos es enorme. Lograr dominarlo nos llevaría varios meses (o años), pero no se trata de eso. Se trata de empezar a usarlas lo más rápido posible.
+
+Quiero que pienses en la típica hoja Excel que has usado alguna vez para guardar datos. Ya sabes, columnas con nombre arriba y un registro en cada fila.
+
+En esencia, eso es una base de datos. Una o más tablas con filas y columnas.
+
+Solo que Excel está pensando para una cosa y las bases de datos para otras, como son añadir, eliminar y modificar registros (filas) y, muy importante, para hacer consultas que obtengan unos determinados datos.
+
+Por cierto, hay varios tipos de baes de datos. Nostros usaremos una base de datos SQL.
+
+Los motores de bases de datos son el núcleo que se encarga de guardar esos datos (con una estructura determinada) y de facilitar esas operaciones, además de garantizar la corrección y seguridad de los datos.
+
+Desde nuestro programa Python nos comunicamos con el motor de la base de datos para realizar las operaciones que necesitemos.
+
+El principal problema es que en nuestros programas manejamos datos con una estructura concreta (listas, diccionarios, objetos, etc.) y el motor de la base de datos los maneja en forma de tabla.
+
+Entonces, necesitamos una manera de "traducir" o "transformar" los datos entre un formato y otro.
+
+# Mapeador objeto-relacional (ORM)
+
+Esa traudcción la podemos hacer de manera manual. O podemos optar por usar un mapeador ORM, que mapea directamente entre el formato tabla de las bases de datos y los objetos en nuestro programa. Eso sí, necesitaremos definir nuestros datos en forma de objeto.
+
+¿Qué ventajas tiene esto?
+1) No necesitamos definir la estructura (las tablas) de la base de datos directamente, pues se infiere a partir de los objetos (clase) que definamos para nuestros datos
+2) Las operaciones de lectura (consulta de datos) y escritura (creación, modificación y borrado) se simplifican
+
+Como receta general puedes usar lo siguiente. Definirás clases que representen las entidades o conceptos de tus programas (en nuestro caso, las tareas, por ejemplo).
+
+Cada clase se convertirá en una tabla en la base de datos.
+
+Cada atributo que definas en tu clase se convertirá en una columna en dicha tabla.
+
+Por ejemplo, imagina que quieres guardar coches en tu base de datos.
+
+En Python definirás una clase Coche que tendrá como atributos marca, modelo, año, color, número de bastidor, etc.
+
+El ORM se encargará de crear una tabla "Coche" en la base de datos con las columnas marca, modelo, año, etc.
+
+Cuando crees un objeto de la clase Coche en tu programa (se añadirá una fila en la base de datos).
+
+De la misma manera, si modificas un atributo de un coche concreto en tu pograma, también se verá reflejado el cambio en la base de datos.
+
+Ahora bien, si lo que necesitas es obtener la información de los coches desde la base de datos, se la pedirás de manera muy cómoda (veremos los ejemplos después): podrás decirle, dame todos los coches que haya ne la base de datos, y el ORM te devolvera una lista con tantos objetos de la clase Coche como filas haya en la tabla correspondiente.
+
+O también podrás decirle cosas como "dame todos los coches rojos" o "dame todos los coches anteriores al año 1980", por ejemplo.
+
+Y todo eso de manera muy cómoda y sin necesidad de ser un genio de las bases de datos ni de realizar un máster en SQL (el lenguaje que permite trabajar con bases de datos).
+
+Además, el ORM se encargará de validar los datos por nosotros, por si metemos la pata.
+
+En este reto utilizaremos uno de los ORM más completos y famosos para Python: SQLAlchemy. Además, viene integrado con Flask.
+
+# Cómo usar SQLite en Python con SQLAlchemy
+
+Vamos a ver cómo trabajar con bases de datos gracias a SQLAlchemy desde Python y, en concreto de Flask.
+
+Lo primero que necesitarás es importar la clase SQLAlchemy del módulo flask_sqlalchemy de Flask:
+
+from flask_sqlalchemy import SQLAlchemy
+
+Para permitir que Flask trabaje con una base de datos, tendremos que configurar nuestra app para indicarle la URI de la base de datos, que es la ruta universal y única para nuestra base de datos.
+
+Eso se hace así, tras haber creado el objeto aplicación (con app = Flask(__name__)):
+
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///tareas.db'
+
+Ahí estamos indicando cómo se llamará nuestra base de datos y que usaremos SQLite. 
+
+Flask se encargará de crear el fichero que contendrá la base de datos por nosotros. Sí, en SQLite, la base de datos está almacenada en un fichero.
+
+Puedes poner el nombre que quieras, pero ten en cuenta que, por defecto, Flask guardará ese fichero en una carpeta llamada "instance". En nuestro caso, el fichero será "tareas.db".
+
+Después, crearemos el objeto que representará la base de datos y con el que realizaremos todas las operaciones.
+
+db = SQLAlchemy(app)
+
+Ahora, tienes definido a nivel global el objeto "db" que puedes usar desde cualquier función de vista (o cualquier otro sitio, si hace falta).
+
+Bien, ahora ya estamos en situación de crear las claes que representarán nuestros datos. De momento tendremos una sola clase, que representará las tareas.
+
+Puedes eliminar en este punto la lista que habíaas definido manualmente con tareas, porque ya no la usaremos. Tampoco usaremos la reprensentación que habías elegido para cada tarea (una tupla, diccionario o lo que fuerse).
+
+SQLAlachmey nos pide que para representar los datos usemos la clase base Model. Esto se traduce en que, al definir tus clases, tendas que indicar que extienden a Model.
+
+Así, nuestra definición será algo como:
+
+class Tarea(db.Model):
+    ...
+    
+Hemos llamado Tarea a nuestra clase y le hemos dicho que extenderá a Model (que está dentro de nuestro objeto db que representa la base de datos).
+
+Ahora ya podemos definir los campos que tendrá nuestra tarea que, a su vez, determinarán las columnas que tendrá nuestra tabla "Tarea". 
+
+Solo debemos indicar como atributos de clase, aquellos que necesitemos, junto con su tipo de datos y sus restricciones (si las hay).
+
+Como indicaciones generales (tú adapta lo que necesites) podemos decir que:
+1) El nombre de la tarea tendrá hasta 100 caracteres y que es un dato que no puede ser nulo (el valor nulo representa "sin valor" en bases de datos, algo así como None en Python).
+2) Tendremos un campo que nos indicará si la tarea está completada o no, que será un campo booleano, que tampoco puede ser nulo y que, por defecto, tomará el valor False (cuando creamos una tarea, inicialmente estará sin completar, como es lógico).
+
+Además, cada tabla en una base de datos debe llevar un dato adicional que sirva de identificador único para cada registro (fila) de la misma. Lo podremos llamar "id" de manera genérica y será de tipo numérico. Además, indicaremos que la usaremos como "clave primaria", que es la manera de indicar que es el identificador principal.
+
+Al decir que un campo es una clave primaria, SQLAlchemy se encargará de crear esos ids para nosotros para no tener que preocuparnos.
+
+Todo eso podremos hacerlo así, usando db.Mapped para indicar un mapeo entre un campo de nuestra clase y una columna en la tabla conrrespondiente, y usando los parámetros concretos que necesitemos:
+
+class Tarea(db.Model):
+    id: db.Mapped[int] = db.mapped_column(primary_key=True)
+    nombre: db.Mapped[str] = db.mapped_column(db.String(200), nullable=False)
+    completada: db.Mapped[bool] = db.mapped_column(default=False)
+
+   
+¡Y lo tienes! En db.Mapped indicas el tipo de dato entre corchetes y en db.mapped_column los parámetros que definen la columna).
+
+No hay que indicar nada más en la clase. Con eso ya podremos representar mediante objetos nuestras tareas y se creará la tabla de datos asociada. Más fácil es imposible.
+
+
+Antes de poder usar nuestra base de datos tenemos que asegurarnos de que está creada correctamente y, por supuesto, se encarga SQLAlchemy por nosotros.
+
+Solo debes añadir este fragmento de código (fuera de cualquier función):
+
+with app.app_context():
+    db.create_all()
+    
+Eso hace que se creen en la base de datos las tablas que no estaban creadas. Si has modificado una clase (y por tanto una tabla), debes saber que eso no regenera la tabla, con lo que tal vez debas borrar la base de datos ya creada.
+
+Bien, ya tenemos definidas nuestras clases y creada la base de datos... ¿Cómo se usa todo esto ahora?
+
+Pues distingamos entre 3 operaciones principales: crear una tarea, modificar una tarea y eliminar una tarea. Que conste que, aunque hable de tareas, esto sirve para cualquier entidad o clase que definas.
+
+Hay un objeto muy importante dentro de db llamado session. Es un espacio de memoria en donde se acumulan los cambios antes de hacerlos definitivos en la base de datos. Lo usarás para cualquier operación con la base da datos.
+
+Para crear una nueva fila en una tabla de la base de datos, lo primero es crear el objeto correspondiente. Hasta aquí nada nuevo, es solo Python:
+
+tarea = Tarea(nombre='Barrer la casa')
+
+Después, añadiremos la nueva tarea a la sesión:
+
+db.session.add(tarea)
+
+Y, finalmente, confirmamos los cambios para que queden guardados en la base de datos. Para eso se usa el método commit:
+
+db.session.commit()
+
+
+En solo tres líneas lo tienes.
+
+Claro, una vez añadidos datos, lo normal es tener una manera para poder leerlos en otro momento. La operación más básica de lectura que puede haber es la de obtener todos los registros (filas) de una tabla.
+
+Esto de leer los datos de las tablas de una base de datos se llama hacer una consulta. Para hacer una consulta con SQLAlchemy necesitamos dos cosas: definir la consulta y ejecutarla.
+
+Para definir la consulta harás uso del método "select" de session que permite seleccionar todos o algunos de los datos de una o más tablas. En este caso, queremos acceder a los datos de nuesta única tabla de tareas:
+
+consulta = db.select(Tarea)
+
+Para ejecutarla harás uso del método "execute" de session. Cada registro que devuelva esa consulta viene metido en una tupla. A veces no necesitamos que sea así (porque cada registro solo se compone de un dato o un objeto). Para sacar cada registro de su tupla, invocaremos a la función scalars() sobre el resultado. Desués, si llamamos al método all() podremos obtenes todos los registros de la consulta:
+
+tareas = db.session.execute(consulta).scalars().all()
+
+Resumiendo, definimos la consulta, llamamos a execute, llamamos a scalars() y llamamos a all():
+
+Ya puedes iterar por "tareas" para hacer la operación que necesites, o pasárselo a un template para mostrar la información ahí contenida. En en cuenta que sera una lista de objetos de clase Tarea (podrás acceder a sus campos).
+
+Pero imagina que no quieres acceder a todas las tareas, si no a una en concreta. No hay necesidad de pedirle a la base de datos todas y luego encontrar la que te interesa con un bucle y un if. A partir del id, por ejemplo, puedes acceder directamente a ella.
+
+Como el caso de encontrar un registro por su id (clave primaria) es tan frecuente, SQLAlchemy lo trata a parte y lo simplifica, por lo que no necesitamos definir la consulta y hacer el execute, si no que lo podemos lograr con el método get de sessión:
+
+tarea = db.session.get(Tarea, id)
+
+Otra operación típica es la de modificación de un campo. En este caso puedes usarlo para marcar una tarea como completada en la base de datos. Por ejemplo, en tu función de vista de modificar tarea, puedes obtener la tarea a partir del id en la ruta (o como parámetro del formulario). Después modificas el objeto y llamas de nuevo a la función commit. No es necesario volver a llamar a add, porque el objeto ya existe en la sesión (y en la base de datos):
+
+tarea.completada = not tarea.completada
+db.session.commit()
+
+Puede suceder que la tarea que intentemos modificar no exista en la base de datos (por un error en el formulario o porque la hemos borrado antes de poder modificarla desde otro navegador, por ejemplo).
+
+En ese caso, hacer db.session.get(Tarea, id) nos devolverá None. En casos como estos, lo normal es cancelar cualquier operación y mostrar un error la usuario, como puede ser el error típico 404 de página no encontrada.
+
+Flask proporciona una función de utilidad llamada get_or_404 que ya se encarga de, o bien devolver el objeto, si existe o redirigir al usuario al error 404. Se usa así:
+
+tarea = db.get_or_404(Tarea, id)
+
+Finalmente, la otra operación importante que nos queda por ver es la de eliminar un registro. Llama a la función delete de session antes de hacer el commit pasándole el objeto que quieres eliminar y ya lo tienes:
+
+db.session.delete(tarea)
+db.session.commit()
+
+
+# La tarea de hoy
+
+Me temo que ya te la imaginas.
+
+Convierte tu app para que deje de hacer todas las operaciones en memoria y utilice una base de datos SQLite a través de SQLAlchemy.
+
+Como siempre, plantea tus dudas en el grupo de Telegram.
+
+Cuando acabes, sube el código de tu función (o funciones) de vista en las que muestras las tareas y añades una nueva.
+
+Con esto tu aplicación ya tendrá persistencia, pero un solo usuario. Mañana arreglaremos eso.
+
+PD. Más información:
+TODO enlaces a sqlite y sqlalchemy y flask
+
+
+
+[RPWA10] #06 Registro de usuarios
+
+Una aplicación wbe no tiene sentido si no permite múltiples usuarios. 
+
+Vamos a crear usuarios y vamos a hacer que cada usuario tenga su propia lista de tareas, que, además, será privada (ningún otro usuario debe ver nuestras tareas, claro).
+
+[RPWA10] #07
+
+[RPWA10] #08
+
+[RPWA10] #09
+
+[RPWA10] #10
+
+
+- Día 1: Preparación del entorno, framework principal y primera miniweb
+- Día 2: Rutas (urls de nuestra app), HTML y plantillas
+- Día 3: Rutas con parámetros y primeras funcionalidades (con los datos en memoria)
+- Día 4: Peticiones HTTP y formularios, mensajes flash
+- Día 5: Persistencia de datos, SQLite y mapeador ORM
+- Día 6: Registro de usuarios y gestión segura de contraseñas
+- Día 7: Autenticación, protección de rutas y acceso a datos por usuario
+- Dia 8: IA integrada para funcionalidad inteligente
+- Día 9: Estilo visual con CSS
+- Día 10: Subida a Github y despliegue en servidor

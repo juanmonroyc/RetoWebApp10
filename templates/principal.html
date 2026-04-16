@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block titulo %}Mis tareas{% endblock %}
+
+{% block contenido %}
+
+<div class="box m-2 has-background-success-95">
+<form action="{{ url_for('index') }}" method="POST">
+    <div class="field">
+        <div class="control">
+            <input class="input" type="text" name="nombre_tarea" placeholder="Nueva tarea" required>
+        </div>
+    </div>
+    <div class="field">
+        <div class="control">
+            <label class="radio">
+                <input class="radio" type="radio" name="modo" value="manual" checked>
+                    Manual
+                </label>
+                <label class="radio">
+                    <input class="radio" type="radio" name="modo" value="inteligente">
+                        Inteligente
+                </label>
+        </div>
+    </div>
+    
+    
+    <button class="button is-primary" type="submit">Añadir</button>
+</form>
+</div>
+
+
+{% for tarea in tareas %}
+<div class="box mx-2 my-1 py-0">
+    <nav class="level is-mobile">
+        <div class="level-left">
+            <div class="level-item">
+                <form action="{{ url_for('completar', id=tarea.id) }}" method="POST">
+                    <button class="button is-ghost" type="submit">
+                        {% if not tarea.completada %}
+                                <span class="icon has-text-primary is-size-5">
+                                    <i class="far fa-square"></i>
+                                </span>
+                        {% else %}
+                            
+                            <span class="icon has-text-warning is-size-5">
+                                <i class="far fa-square-check"></i>
+                            </span>
+                        {% endif %}
+                    </button>
+                </form>
+           
+            
+                {% if tarea.completada %}
+                    <s>{{ tarea.nombre }}</s>
+                {% else %}
+                    {{ tarea.nombre }}
+                {% endif %}
+            </div>    
+            
+        </div>
+        <div class="level-right">
+            <div class="level-item">
+            
+            <form action="{{ url_for('eliminar', id=tarea.id) }}" method="POST">
+                <button class="button is-ghost" type="submit">
+                    <span class="icon has-text-danger">
+                        <i class="fas fa-trash"></i>
+                    </span>
+                </button>
+            </form>
+            </div>
+        </div>
+    </nav>
+</div>
+{% endfor %}
+   
+
+
+<article class="message mx-2 my-5" >
+    <div class="message-body">
+        Total de tareas: {{ tareas | length }}
+    </div>
+</article>
+
+{% endblock %}
